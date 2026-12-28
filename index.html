@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tamil Engineering Calculators | தமிழ் பொறியியல் கணக்கீடுகள்</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;line-height:1.5}section{border:1px solid #ccc;border-radius:12px;padding:16px;margin:16px 0}input{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}button{padding:10px 16px;cursor:pointer}.out{font-weight:700;margin-top:10px}</style></head>
+<body><h1>தமிழ் பொறியியல் கணக்கீடுகள்</h1><p>Tamil Engineering Calculators — free open-source tools by V M T.</p>
+<section><h2>Ohm's Law / ஓம் விதி</h2><p>V = I × R, P = V × I</p>
+<label>Voltage V (மின்னழுத்தம்)<input id="v" type="number" step="any"></label>
+<label>Current A (மின்னோட்டம்)<input id="i" type="number" step="any"></label>
+<label>Resistance Ω (மின்தடை)<input id="r" type="number" step="any"></label>
+<button onclick="ohm()">Calculate / கணக்கிடு</button><div class="out" id="ohmOut"></div></section>
+<section><h2>Three-Phase Power / மூன்று கட்ட மின்சக்தி</h2><p>P = √3 × V × I × PF</p>
+<label>Line voltage V<input id="tv" type="number" step="any" value="415"></label>
+<label>Current A<input id="ti" type="number" step="any"></label>
+<label>Power factor<input id="pf" type="number" step="any" value="0.85"></label>
+<button onclick="three()">Calculate / கணக்கிடு</button><div class="out" id="threeOut"></div></section>
+<section><h2>Voltage Drop / மின்னழுத்த வீழ்ச்சி</h2><p>Approximate single-phase drop = 2 × I × R × L / 1000</p>
+<label>Current A<input id="di" type="number" step="any"></label>
+<label>Cable resistance Ω/km<input id="dr" type="number" step="any"></label>
+<label>Length m (one way)<input id="dl" type="number" step="any"></label>
+<button onclick="drop()">Calculate / கணக்கிடு</button><div class="out" id="dropOut"></div></section>
+<script>
+const n=id=>parseFloat(document.getElementById(id).value);
+function ohm(){let v=n('v'),i=n('i'),r=n('r');if(isNaN(v)&&!isNaN(i)&&!isNaN(r))v=i*r;if(isNaN(i)&&!isNaN(v)&&r)i=v/r;if(isNaN(r)&&!isNaN(v)&&i)r=v/i;document.getElementById('ohmOut').textContent=(isNaN(v)||isNaN(i)||isNaN(r))?'Enter any two values.':`V=${v.toFixed(3)} V, I=${i.toFixed(3)} A, R=${r.toFixed(3)} Ω, P=${(v*i).toFixed(3)} W`;}
+function three(){const p=Math.sqrt(3)*n('tv')*n('ti')*n('pf');document.getElementById('threeOut').textContent=isNaN(p)?'Enter current.':`Power = ${p.toFixed(1)} W (${(p/1000).toFixed(3)} kW)`;}
+function drop(){const d=2*n('di')*n('dr')*n('dl')/1000;document.getElementById('dropOut').textContent=isNaN(d)?'Enter all values.':`Voltage drop ≈ ${d.toFixed(3)} V`;}
+</script></body></html>
